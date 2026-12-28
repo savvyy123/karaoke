@@ -1,0 +1,26 @@
+html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+#fluid { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+/* Figma 画面2：左上にアーティスト名と曲名 */
+#song {
+  position: fixed; left: 40px; right: 40px; top: 38px; margin: 0;
+  display: flex; gap: 39px; color: #000; white-space: nowrap;
+  font: 500 20px/29px "Noto Sans JP", sans-serif; letter-spacing: 0.05em;
+}
+#title { overflow: hidden; text-overflow: ellipsis; }
+/* 曲名(下端67px)と歌詞(下端から157px)の間。プレイヤーの上には何も重ねない */
+#mv {
+  position: fixed; left: 50%; top: calc(67px + (100vh - 224px) / 2); transform: translate(-50%, -50%);
+  width: min(72vw, (100vh - 224px - 80px) * 16 / 9); aspect-ratio: 16 / 9; background: #000;
+}
+#mv[hidden], #mv.ended { display: none; }
+#mv iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* Figma 画面2：下部中央に歌詞を1行 */
+#lyric {
+  position: fixed; left: 50%; bottom: 105px; margin: 0; transform: translateX(-50%); height: 52px;
+  color: #000; white-space: nowrap; font: 500 36px/52px "Noto Sans JP", sans-serif; letter-spacing: 0.05em;
+}
+#message {
+  position: fixed; left: 0; right: 0; bottom: 40px; margin: 0 auto; width: fit-content; max-width: 90vw;
+  padding: 0 8px; background: #fff; color: #000; text-align: center; font: 16px/2 "Noto Sans JP", sans-serif;
+}
+#message[hidden] { display: none; }

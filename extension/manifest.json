@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "カラオケ連動",
+  "version": "1.2",
+  "description": "再生中のYouTubeの曲を、カラオケの背景映像に伝えます。",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*", "https://music.youtube.com/*", "http://localhost/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*"],
+      "js": ["youtube.js"]
+    },
+    {
+      "matches": ["http://localhost/*"],
+      "js": ["app.js"]
+    }
+  ]
+}

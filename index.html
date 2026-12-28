@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="karaoke-app" content="main1">
+<script>
+// 127.0.0.1 では埋め込み再生を断られる MV があるので、localhost で開き直す
+if (location.hostname === '127.0.0.1') location.hostname = 'localhost';
+</script>
+<title>karaoke main1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fluid"></canvas>
+<div id="mv" hidden></div>
+<p id="song"><span id="artist"></span><span id="title"></span></p>
+<p id="lyric"></p>
+<p id="message" hidden></p>
+<script src="config.js"></script>
+<script src="fluid.js"></script>
+<script src="song.js"></script>
+<script src="mv.js"></script>
+<script src="lyrics.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
